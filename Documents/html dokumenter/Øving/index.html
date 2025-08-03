@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Arrayer/tabeller</h1>
+    <button id="knapp">Trykk her</button>
+    <div id="utskrift"></div>
+<script>
+    let navn = ["Sigurd", "Henrik", "Mads", "Knut"];
+    let alder = [7,17,20,19]
+
+    var knappEl = document.getElementById("knapp");
+    var utskriftEl = document.getElementById("utskrift");
+
+    knappEl.addEventListener("click", function() {
+        let tilfeldigIndex = Math.floor(Math.random() * navn.length);
+        let tilfeldigNavn = navn[tilfeldigIndex];
+        let tilfeldigAlder = alder[tilfeldigIndex];
+        let utskrift = "Du heter " + tilfeldigNavn + " og er " + tilfeldigAlder + " år gammel!";
+        utskriftEl.innerHTML = utskrift;
+    }); 
+</script>
+</body>
+</html>

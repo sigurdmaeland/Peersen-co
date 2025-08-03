@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Notatnettside</title>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="styles.css">
+<style>
+    #utskrift {
+        margin-top: 20px;
+        color: rgb(173, 45, 189);
+    }
+</style>
+</head>
+<body>
+    
+<h1>Rektangel og kvadratmeter</h1>
+
+<p>Skriv inn lengdesiden og breddesiden på firkanten/rektangelet:</p>
+    
+<label for="lengdeside">Lengdeside:</label>
+<input type="number" id="lengdeside" name="nummericInput"> 
+
+<label for="breddeside">breddeside:</label>
+<input type="number" id="breddeside" name="nummericInput">
+
+<button id="knapp">Regn ut</button> <br>
+
+<div id="utskrift"></div>
+
+<script>
+
+    var lengdesideEl = document.querySelector("#lengdeside");
+    var breddesideEl = document.querySelector("#breddeside");
+    var knappEl = document.querySelector("#knapp");
+    var utskriftEl = document.querySelector("#utskrift");
+
+    knappEl.addEventListener("click", function() {
+        var kvadratmeter = lengdesideEl.value * breddesideEl.value;
+        var utskrift = "Rektangelet er " + kvadratmeter + " m2!";
+        utskriftEl.innerHTML = utskrift;
+    } );
+
+</script>
+</body>
+</html>

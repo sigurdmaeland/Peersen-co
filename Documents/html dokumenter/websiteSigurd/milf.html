@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Page Title</title>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="styles.css">
+<style>
+    #utskrift {
+        margin-top: 15px;
+        color: violet;
+        text-align: center;
+    }
+
+    .image {
+        border: 5px solid black;
+        margin-top: 15px;   
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="apps">
+            <a href="index.html" class="app">Hovedside</a>
+            <a href="bakgrunn.html" class="app">Bakgrunn</a>
+            <a href="cv.html" class="app">CV</a>
+            <a href="vitnemål.html" class="app">Vitnemål</a>
+            <a href="milf.html" class="app">Milf Hub</a> 
+            <a href="peevideos.html" class="app">Pee Videos</a>       
+        </div>
+    </div>
+<h1>Milf ternminator Sigurd Munk Brekke</h1>
+<p>Registrer ditt navn: <input class="input1"></p>
+<p>Skriv inn en dritt-kommentar til Milf terminatoren: <input class="input2"></p>
+
+<button id="knapp">Send inn</button>
+
+<div id="utskrift"></div>
+
+
+ <script>
+    var input1El = document.querySelector(".input1");
+    var input2El = document.querySelector(".input2");
+    var knappEl = document.querySelector("#knapp");
+    var utskriftEl = document.querySelector("#utskrift");
+
+    knappEl.addEventListener("click", function() {
+        var navn = input1El.value;
+        var kommentar = input2El.value;
+        var utskrift = "Til: Milf Terminatoren<br>Fra: " + navn + "<br>Dritt-kommentar: " + kommentar + "<br>" + "<img src='bilder/sigurd.jpg' class='image' width='300' height='250'>";
+        utskriftEl.innerHTML = utskrift;
+    } );
+ </script>
+</body>
+</html>

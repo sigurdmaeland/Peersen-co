@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Page Title</title>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+   #dyrInfo {
+    text-align: center;
+   }
+
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="apps">
+            <a href="index.html" class="app">Hovedside</a>
+            <a href="bakgrunn.html" class="app">Bakgrunn</a>
+            <a href="cv.html" class="app">CV</a>
+            <a href="vitnemål.html" class="app">Vitnemål</a>
+            <a href="milf.html" class="app">Milf Hub</a>
+            <a href="peevideos.html" class="app">Pee Videos</a>
+        </div>
+    </div>
+<h1>Sigurd Bøthun Mæland</h1>
+<h3>Bakgrunnen min</h3>
+<p>Jeg ble født og oppvokst på Bjørndal i Oslo. </p>
+
+<img src="bilder/hund.jpg" width="260" height="175" alt="hund" onclick="displayDyr('Hund')" />
+<img src="bilder/katt.jpg" alt="katt" width="260" height="175" onclick="displayDyr('Katt')" />
+<img src="bilder/geit.jpg" width="260" height="175" alt="geit" onclick="displayDyr('Geit')" />
+<img src="bilder/torsk.jpg" alt="torsk" width="260" height="175" onclick="displayDyr('Torsk')" />
+
+<div id="dyrInfo"></div>
+
+ <script>
+    function displayDyr(dyr) {
+        const dyrInfo = document.getElementById('dyrInfo');
+        dyrInfo.textContent = `Dette er en ${dyr}!`;
+    }
+ </script>
+</body>
+</html>

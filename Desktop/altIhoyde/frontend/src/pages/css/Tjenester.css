@@ -1,0 +1,388 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 77vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 130px; /* justert for å gi mer plass til hero-seksjonen */
+}
+
+.hero-overlay {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 51, 60, 0.65); /* mørk turkis overlay */
+  padding: 2rem;
+  display: flex;
+}
+
+.hero-content {
+  max-width: 580px;
+  margin-left: 100px;
+  color: #fff;
+  padding: 1rem;
+  margin-top: 100px;
+}
+
+.hero-title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  margin-bottom: 2.3rem;
+  letter-spacing: 1px;
+}
+
+.hero-text {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  margin-bottom: 6rem;
+}
+
+.hero-button {
+  background-color: #fcd34d;
+  color: #1f2937;
+  font-weight: bold;
+  padding: 18.5px 50px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.hero-button:hover {
+  background-color: #fbbf24;
+}
+
+
+.fakta-seksjon {
+  padding: 6rem 2rem;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.fakta-heading {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 4rem;
+  color: #0a4d56;
+}
+
+.fakta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 2rem; /* mindre mellomrom */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.fakta-kort {
+  background-color: #007d8a;
+  padding: 3rem;
+  border-radius: 30px;
+  color: white;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  min-height: 350px; /* Økt høyde */
+}
+
+.fakta-kort:hover {
+  transform: translateY(-6px);
+}
+
+.fakta-ikon {
+  margin-bottom: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Endret fra center til flex-start */
+  width: 100%;
+}
+
+.fakta-ikon svg {
+  width: 72px;
+  height: 72px;
+  display: block;
+  stroke: #fcd34d;      /* Gul, matcher hero-knapp */
+  stroke-width: 2.5;
+  background: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  transition: stroke 0.2s;
+}
+
+.fakta-kort:hover .fakta-ikon svg {
+  stroke: #fff176;      /* Lysere gul på hover */
+}
+
+.fakta-kort h3 {
+  font-size: 1.75rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.fakta-kort p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .fakta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+@media (max-width: 700px) {
+  .hero-section {
+    height: 56vh;
+    min-height: 320px;
+    margin-top: 70px;
+    justify-content: center;
+  }
+
+  .hero-overlay {
+    padding: 0.5rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-content {
+    margin-left: 0;
+    margin-top: 40px;
+    padding: 0.5rem;
+    max-width: 98vw;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-text {
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  .hero-button {
+    padding: 14px 32px;
+    font-size: 1rem;
+  }
+}
+
+.tjeneste-info-seksjon {
+  background: linear-gradient(120deg, #f6f5f1 0%, #edece7 100%);
+  padding: 7rem 0 6rem 0;
+  margin-top: 3.2rem;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.09);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tjeneste-info-seksjon::before,
+.tjeneste-info-seksjon::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.tjeneste-info-seksjon::before {
+  top: -90px;
+  right: -140px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, #fcd34d44 0%, #edece700 100%);
+  filter: blur(2px);
+}
+
+.tjeneste-info-seksjon::after {
+  bottom: -60px;
+  left: -100px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, #0a4d5615 0%, #edece700 100%);
+  filter: blur(1px);
+}
+
+.tjeneste-info-grid {
+  display: flex;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: stretch;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.tjeneste-info-bilde {
+  flex: 1 1 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 260px;
+  position: relative;
+}
+
+.tjeneste-info-bilde img {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 2rem;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.13);
+  object-fit: cover;
+  transition: transform 0.35s cubic-bezier(.4,2,.3,1), box-shadow 0.2s;
+  rotate: -2.5deg;
+}
+
+.tjeneste-info-bilde img:hover {
+  transform: scale(1.06) rotate(-1.5deg);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.16);
+}
+
+.tjeneste-info-innhold {
+  flex: 2 1 400px;
+  background: rgba(255,255,255,0.96);
+  border-radius: 1.2rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  padding: 2.2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 220px;
+  position: relative;
+  backdrop-filter: blur(2px);
+  border: 1px solid #edece7;
+  animation: fadeInUp 0.7s cubic-bezier(.4,2,.3,1);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.tjeneste-info-innhold h2 {
+  font-size: 1.7rem;
+  margin-bottom: 1.1rem;
+  color: #00333c;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-align: left;
+}
+
+.tjeneste-info-innhold ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1.2rem;
+}
+
+.tjeneste-info-innhold li {
+  font-size: 1.07rem;
+  margin-bottom: 0.7rem;
+  color: #1f2937;
+  line-height: 1.7;
+  position: relative;
+  padding-left: 1.2rem;
+  font-weight: 500;
+}
+
+.tjeneste-info-innhold li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.9em;
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(120deg, #fcd34d 60%, #ffe066 100%);
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+.tjeneste-info-btn {
+  display: block;
+  width: fit-content;
+  min-width: 120px;
+  background: #fcd34d;
+  color: #00333c;
+  font-weight: 700;
+  padding: 0.7rem 1.2rem;
+  border-radius: 1rem;
+  text-decoration: none;
+  font-size: 1rem;
+  letter-spacing: 0.2px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  margin: 1.2rem auto 0 auto;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  text-align: center;
+}
+
+.tjeneste-info-btn:hover {
+  background: #ffe066;
+  color: #00333c;
+  transform: translateY(-2px) scale(1.04);
+}
+
+@media (max-width: 900px) {
+  .tjeneste-info-grid {
+    flex-direction: column;
+    gap: 2.5rem;
+    align-items: stretch;
+    margin: 0 1rem;
+  }
+  .tjeneste-info-bilde img {
+    max-width: 95%;
+    margin: 0 auto;
+  }
+  .tjeneste-info-innhold {
+    padding: 1.2rem 0.7rem;
+    border-radius: 0.9rem;
+  }
+  .tjeneste-info-innhold h2 {
+    font-size: 1.3rem;
+    text-align: center;
+  }
+  .tjeneste-info-btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.97rem;
+    border-radius: 0.7rem;
+    margin: 1rem auto 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .tjeneste-info-innhold {
+    padding: 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; /* ✅ sentrerer innhold horisontalt */
+    text-align: center;   /* ✅ sentrerer tekst */
+  }
+
+  .tjeneste-info-innhold ul {
+    padding-left: 0;
+    margin: 1rem 0;
+  }
+
+  .tjeneste-info-innhold li {
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+    padding-left: 0;         /* ✅ fjerner venstremargin på mobil */
+    position: relative;
+  }
+
+  .tjeneste-info-innhold li::before {
+    display: none;          /* ✅ skjuler kulepunkt på mobil for renere look */
+  }
+}
+

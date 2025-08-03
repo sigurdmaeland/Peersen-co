@@ -1,0 +1,97 @@
+.references-section {
+  padding: 48px 0 32px 0;
+  background: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+
+.references-text h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #2563eb;
+  margin-top: 110px;
+}
+
+.references-text p {
+  color: #374151;
+  font-size: 1.08rem;
+  max-width: 640px;
+  margin: 0 auto 28px auto;
+  line-height: 1.7;
+  margin-bottom: 125px;
+}
+
+.logos-wrapper {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logos-track {
+  display: flex;
+  width: max-content;
+  animation: scroll-left 28s linear infinite;
+}
+
+.logo-item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32px;
+}
+
+.logo-item img {
+  height: 60px; /* justert lavere */
+  aspect-ratio: 3 / 1; /* bredere proporsjon */
+  max-width: 150px;
+  width: auto;
+  opacity: 0.9;
+  transition: transform 0.3s, filter 0.3s, opacity 0.3s;
+  margin-bottom: 100px; /* justert lavere */
+}
+
+.logo-item img:hover {
+  transform: scale(1.07);
+  opacity: 1;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 600px) {
+  .references-section {
+    padding: 24px 8px 16px 8px;
+  }
+
+  .references-text h2 {
+    font-size: 1.1rem;
+    margin-top: 70px;
+  }
+
+    .references-text p {
+        font-size: 0.9rem;
+        width: 85%;
+        margin-bottom: 80px;
+    }
+
+  .logo-item {
+    padding: 0 12px;
+  }
+
+  .logo-item img {
+    height: 55px; /* justert lavere */
+    aspect-ratio: 3 / 1;
+    max-width: 115px;
+    margin-bottom: 20px; /* justert lavere */
+  }
+}

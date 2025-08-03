@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Eksamen 2018</title>
+    <style>
+        #knapp {
+            margin-top: 10px;
+        }
+
+        .container {
+            border: 2px solid black;
+            padding: 10px;
+            margin: 10px;
+            
+        }
+        #utskrift {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Priser</h1>
+
+    <div class="menu">
+        <a href="index.html" class="menu-item">Hovedside</a>
+        <a href="aapningstider.html" class="menu-item">Åpningstider</a>
+        <a href="bilett.html" class="menu-item">Billetter</a>
+        <a href="informasjon.html" class="menu-item">Informasjon</a>
+    </div>
+
+  <div class="container">
+        
+    <p> Bestill billeter for museumsinngang her:</p> <br>
+        
+        <label for="voksenbilett">Voksenbilett(120kr): </label>
+        <input type="number" id="voksenbilett" name="barn" value="0"> <br>
+        <label for="barnebilett">Barnebilett(70kr): </label>
+        <input type="number" id="barnebilett" name="voksen" value="0"> <br>
+        
+    <button id="knapp">Send inn</button>
+
+    <div id="utskrift"></div>
+
+</div>
+
+    <script>
+
+        var knappEl = document.getElementById("knapp");
+        var utskriftEl = document.getElementById("utskrift");
+
+
+        knappEl.addEventListener("click", function() {
+
+        var barnebilettEl = parseInt(document.getElementById ("barnebilett").value);
+       var voksenbilettEl = parseInt(document.getElementById ("voksenbilett").value);
+            
+            
+        var utskrift = "Du har valgt ";
+
+        if(voksenbilettEl > 0) {
+            utskrift += voksenbilettEl + " voksenbilett" + (voksenbilettEl > 1 ? "er" : "");
+        }
+        if(barnebilettEl > 0) {
+            if (voksenbilettEl > 0){
+                utskrift += " og ";
+            }
+            utskrift += barnebilettEl + " barnebilett" + (barnebilettEl > 1 ? "er": "");
+        }
+
+        if (voksenbilettEl > 0 || barnebilettEl > 0){
+            utskrift += ". Totalt blir kostandene " + (voksenbilettEl * 120 + barnebilettEl * 70) + "kr.";
+        } else {
+            utskrift = "Du har ikke valgt noen billetter."
+        }
+            utskriftEl.innerHTML = utskrift;
+        })
+    </script>
+</body>
+</html>

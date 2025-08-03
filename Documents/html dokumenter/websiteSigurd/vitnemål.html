@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Page Title</title>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="styles.css">
+<style>
+     .btn {
+    padding: 30px 53px;
+    margin-bottom: 2px;
+    background: var(--color);
+    cursor: pointer;
+    border: 3px solid black;
+    border-radius: 30%;
+}
+
+.btn-1 {--color: red;}
+.btn-2 {--color: blue;}
+.btn-3 {--color: black;}
+.btn-4 {--color: green;}
+.btn-5 {--color: purple;}
+.btn-6 {--color: yellow;}
+.btn-7 {--color: grey;}
+.btn-8 {--color: orange;}
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="apps">
+            <a href="index.html" class="app">Hovedside</a>
+            <a href="bakgrunn.html" class="app">Bakgrunn</a>
+            <a href="cv.html" class="app">CV</a>
+            <a href="vitnemål.html" class="app">Vitnemål</a>
+            <a href="milf.html" class="app">Milf Hub</a>
+            <a href="peevideos.html" class="app">Pee Videos</a>
+        </div>
+    </div>
+<h1>Sigurd Bøthun Mæland</h1>
+<h3>Bakgrunnsfarger</h3>
+<p>Trykk på fargeknappene for å justere bakgrunnsfargen du vil ha:</p>
+ 
+<div class="farger">
+
+    <button class="btn btn-1"></button>
+    <button class="btn btn-2"></button>
+    <button class="btn btn-3"></button>
+    <button class="btn btn-4"></button><br>
+    <button class="btn btn-5"></button>
+    <button class="btn btn-6"></button>
+    <button class="btn btn-7"></button>
+    <button class="btn btn-8"></button>
+
+</div>
+
+</body>
+
+<script>
+   
+    let btns = document.getElementsByClassName("btn");
+    for(let i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function() {
+            let buttonStyle = getComputedStyle(this);
+            let buttonBgColor = buttonStyle.getPropertyValue("background-color");
+            document.body.style.backgroundColor = buttonBgColor;
+        });
+    }
+
+</script>   
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>If/Else settinger</title>
+</head>
+<body>
+   <p>Skriv inn din alder: <input id="alder" type="number"></p> 
+   <button id="knapp">Trykk her</button>
+   <div id="utskrift"></div>
+
+    <script>
+        var alderEl = document.getElementById("alder");
+        var knappEl = document.getElementById("knapp");
+        var utskriftEl = document.getElementById("utskrift");
+
+        knappEl.addEventListener("click", function() {
+            var alder = parseInt(alderEl.value); // Konverter alder til et heltall
+
+            if (alder < 16) {
+                utskrift = "Du er et barn";
+            } else if (alder >= 16 && alder < 18) {
+                utskrift = "Du er en tenåring";
+            } else if (alder >= 18 && alder < 25){
+                utskrift = "Du er en ung mann";
+            } else if (alder >= 25 && alder < 60) {
+                utskrift = "Du er en voksen mann";
+            } else if (alder >= 60) {
+                utskrift = "Du er en eldre mann";
+            } else if(alder < 0) {
+                utskrift = "Du må skrive inn et positivt tall.";
+            }
+
+            utskriftEl.innerHTML = utskrift;
+        });
+    </script>
+</body>
+</html>

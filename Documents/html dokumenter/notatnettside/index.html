@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Notatnettside</title>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="styles.css">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    .note {
+        background-color: #f5f5f5;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+    }
+    button {
+        background-color: #007bff;
+        color: #fff;
+        border: 2px solid black;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Notatnettside</h1>
+        <textarea id="noteText" placeholder="Skriv ditt notat her"></textarea>
+        <button id="addNote">Legg til notat</button>
+        <div id="noteList"></div>
+    </div>
+
+    <script>
+        const noteText = document.getElementById("noteText");
+        const addNoteBtn = document.getElementById("addNote");
+        const noteList = document.getElementById("noteList");
+
+        addNoteBtn.addEventListener("click", function() {
+            const text = noteText.value.trim();
+            if (text !== "") {
+                const note = createNoteElement(text);
+                noteList.appendChild(note);
+                noteText.value = "";
+            }
+        });
+
+        function createNoteElement(text) {
+            const note = document.createElement("div");
+            note.className = "note";
+            note.innerHTML = `
+                <p>${text}</p>
+                <button class="deleteNote">Slett</button>
+            `;
+            
+            const deleteBtn = note.querySelector(".deleteNote");
+            deleteBtn.addEventListener("click", function() {
+                noteList.removeChild(note);
+            });
+
+            return note;
+        }
+    </script>
+</body>
+</html>

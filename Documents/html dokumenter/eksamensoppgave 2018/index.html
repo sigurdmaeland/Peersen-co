@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Eksamen 2018</title>
+
+    <style>
+        /* Plasser raden med ikoner nederst på skjermen */
+        .meny {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: rgb(121, 116, 116); /* Bakgrunnsfarge for ikonraden */
+            
+        }
+
+        /* Legg til hover-effekt for ikonene */
+        .meny figure:hover {
+            transform: scale(1.25); /* Zoom inn ikonet når det markeres */
+        }
+
+        /* Tekst som vises når musemarkøren føres over ikonene */
+        .meny figcaption {
+            display: none; /* Skjul teksten som standard */
+            position: absolute;
+            bottom: -30px; /* Plasser teksten under ikonene */
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgb(121, 116, 116); /* Bakgrunnsfarge for teksten */
+            color: #fff; /* Tekstfarge for teksten */
+            padding: 5px 10px; /* Legg til polstring rundt teksten for bedre lesbarhet */
+        }
+
+        /* Vis teksten når musemarkøren føres over ikonene */
+        .meny figure:hover figcaption {
+            display: block;
+        }
+
+        body {
+            background-color: rgb(121, 116, 116);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box1"></div>
+        <div class="box2"></div>
+        <div class="box3"></div>
+
+    </div>
+
+    <!-- Ikonraden plassert nederst -->
+    <div class="meny">
+        <figure>
+            <a href="aapningstider.html">
+                <img src="bilder/aapningstider.jpg" width="220" height="135">
+                <figcaption>Åpningstider</figcaption>
+            </a>
+        </figure>
+        <figure>
+            <a href="bilett.html">
+                <img src="bilder/priser.jpg" width="220" height="135">
+                <figcaption>Priser</figcaption>
+            </a>
+        </figure>
+        <figure>
+            <a href="informasjon.html">
+                <img src="bilder/informasjon.jpg" width="220" height="135">
+                <figcaption>Informasjon</figcaption>
+            </a>
+        </figure>
+    </div>
+
+    </div>
+</body>
+</html>

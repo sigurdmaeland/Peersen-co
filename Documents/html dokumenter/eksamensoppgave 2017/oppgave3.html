@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Oppgave 3</title>
+</head>
+<body>
+   <table>
+        <tr>
+            <th>Periode</th>
+            <th>vindstyrke (m/s)</th>
+            <th>Effekt[W] </th>
+            <th>Energi [kWh]</th>
+
+        </tr>
+
+        <tr>
+            <td>Kl. 2-8</td>
+            <td><input type="number" id="morgen"></td>
+            <td><div id="effekt"></div></td>
+            <td><div id="energi"></div></td>
+        </tr>
+       
+        <tr>
+            <td>Kl. 8-14</td>
+            <td><input type="number" id="formiddag"></td>
+            <td><div id="effekt"></div></td>
+            <td><div id="energi"></div></td>
+        </tr>
+       
+        <tr>
+            <td>Kl. 14-20</td>
+            <td><input type="number" id="ettermiddag"></td>
+            <td><div id="effekt"></div></td>
+            <td><div id="energi"></div></td>
+        </tr>
+        
+        <tr>
+            <td>Kl. 20-2</td>
+            <td><input type="number" id="kveldnatt"></td>
+            <td><div id="effekt"></div></td>
+            <td><div id="energi"></div></td>
+        </tr>
+   </table>
+
+   <button id="knapp">Regn ut</button>
+   <p>Det er produsert totalt: <div id="utskrift"></div></p>
+
+   <script>
+    var morgenEl = document.getElementById("morgen");
+    var formiddagEl = document.getElementById("formiddag");
+    var ettermiddagEl = document.getElementById("ettermiddag");
+    var kveld_nattEl = document.getElementById("kveldnatt");
+    var knappEl = document.getElementById("knapp");
+    var effektEl = document.getElementById("effekt");
+    var energiEl = document.getElementById("energi");
+    var utskriftEl = document.getElementById("utskrift");
+
+    var effektEl = morgenEl.value;
+
+    knappEl.addEventListener("click", function(){
+        utskrift = 
+    })
+   </script>
+</body>
+</html>

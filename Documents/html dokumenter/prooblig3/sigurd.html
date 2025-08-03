@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Prooblig 3</title>
+
+    <style>
+        body {
+            overflow: hidden;
+        }
+
+        #canvas {
+            position: absolute;
+            border: 5px solid black;
+            background: red;
+            top: 200;
+            left: 370px;
+            width: 400px;
+            height: 400px;
+            
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="menu">
+        <ul>
+            <li><a href="index.html">Gruppe 4B</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="oss.html">Om oss</a></li>
+        </ul>
+      
+    </div>
+
+<div class="overskriftSigurd">
+    <h1>Sigurd Mæland</h1>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<svg id="yiya" xmlns="http://www.w3.org/2000/svg">
+</svg>
+
+<script>
+
+  /*  const svg = document.getElementById("yiya");
+    svg.setAttribute("width", "100");
+    svg.setAttribute("height", "100");
+    function circle (radius, mode, color) {
+        console.log("Tegn en sirkel!")
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", 50);
+        circle.setAttribute("cy", 50);
+        circle.setAttribute("r", radius);
+        if (mode == "outline") {
+            circle.setAttribute("stroke", color);
+        }
+        circle.setAttribute("fill", color);
+        return circle;
+    }
+
+   
+   
+    function overlay_xy(ctx, dx, dy, circle) {
+        ctx.appendChild(circle), 
+    }
+
+
+    svg.appendChild(circle(50, "solid", "black"));
+    svg.appendChild(circle(25, "solid", "red"));  
+
+
+    svg.setAttribute("width", "100");
+    svg.setAttribute("height", "100");
+    var ctx = svg.getContext("2d");
+
+    
+
+    svg.appendChild(circle(50, "solid", "black"));
+    svg.appendChild(circle(25, "solid", "red"));
+    console.log(svg);
+    */
+ 
+
+const figures = document.getElementById('canvas');
+const ctx = figures.getContext('2d');
+figures.width = window.innerWidth;
+figures.height = window.innerHeight;
+
+function drawCircle(){
+    ctx.fillStyle = 'blue';
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.arc(550, 600, 240, 0,  Math.PI * 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke(); 
+}
+
+var x = 450;
+var y = 50;
+var width = 200;
+var height = 100;
+
+function drawRectangle(){
+    ctx.fillStyle = 'green';
+    ctx.strokeStyle = 'black';
+    ctx.lineWidth = 20;
+    ctx.fillRect(x, y, width, height);
+    ctx.fill();
+    ctx.stroke(); 
+    ctx.beginPath();
+    ctx.closePath();
+
+}
+
+function drawCircle2() {
+    ctx.fillStyle = 'blue';
+    ctx.beginPath();
+    ctx.arc(550, 400, 175, 0,  Math.PI * 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke(); 
+}
+
+function drawCircle3() {
+    ctx.fillStyle = 'blue';
+    ctx.beginPath();
+    ctx.arc(550, 200, 125, 0,  Math.PI * 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke(); 
+}
+
+drawCircle()
+drawCircle2()
+drawCircle3()
+
+let r1 = rectangle(100, 100, "solid", "blue");
+let r2 = rectangle(200, 200, "solid", "black");
+place_image(r1, 0, 0, r2);
+
+// or...
+
+place_image(drawCircle(), 100, 200, place_image(drawRectangle(), 200, 100));
+
+
+</script>
+
+</body>
+</html>

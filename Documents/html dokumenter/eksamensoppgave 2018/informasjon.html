@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Eksamen 2018</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+
+    </style>
+</head>
+<body>
+    
+    
+
+    <div class="menu1">
+        <a href="index.html" class="menu-item">Hovedside</a>
+        <a href="aapningstider.html" class="menu-item">Åpningstider</a>
+        <a href="bilett.html" class="menu-item">Billetter</a>
+        <a href="informasjon.html" class="menu-item">Informasjon</a>
+    </div>
+
+    <h1>Informasjon om arragementer juni 2018 på museet: </h1>
+    
+    <table>
+        <tr>
+            <th>Dato</th>
+            <th>Tidspunkt</th>
+            <th>Arrangement</th>
+            <th>Informasjon</th>
+        </tr>
+        <tr>
+            <td>1.juni</td>
+            <td>11.00</td>
+            <td>Trondheim <br>kammermusikkfestival:<br> fabelaktig formiddag</td>
+            <td>Dette er barnas og familiens festivaldag. <br> Én billett gjelder for alt, og <br>du kan velge mellom en rekke ulike<br> forestillinger.</td>
+        </tr>
+        <tr>
+            <td>4.juni</td>
+            <td>14.30</td>
+            <td>Spill opp!</td>
+            <td>Mastereksamen NTNU fløyte <br>v/Matthias Lauga</td>
+        </tr>
+        <tr>
+            <td>6.juni</td>
+            <td>12.30</td>
+            <td>Onsdagskonsert</td>
+            <td>Barokke treblåserensembler</td>
+        </tr>
+        <tr>
+            <td>9.juni</td>
+            <td>16.00</td>
+            <td>Juiogat: Joik for folk</td>
+            <td>En vandring i samisk musikkhistorie<br> ved Lena Jansen</td>
+        </tr>
+
+    </table>
+
+    
+        
+        <p> Bestill billeter for de ulike Arrangementene her:</p> <br>
+            
+            <label for="arragementer">Velg arrangement her:</label>
+
+            <select id="arrangement" name="arrangement">
+                <option value="Trondheim kammermusikkfestival: Fabelaktig formiddag">Trondheim kammermusikkfestival: Fabelaktig formiddag</option>
+                <option value="Spill opp!">Spill opp!</option>
+                <option value="Onsdagskonsert">Onsdagskonsert</option>
+                <option value="Juiogat: Joik for folk">Juiogat: Joik for folk</option>
+            </select>
+
+            <p>Velg antall:</p>
+            <label for="voksenbilett">Voksenbilett(100kr pr/stk): </label>
+            <input type="number" id="voksenbilett" name="barn" value="0"> <br>
+            <label for="barnebilett">Barnebilett(100kr pr/stk): </label>
+            <input type="number" id="barnebilett" name="voksen" value="0"> <br>
+            
+        <button id="knapp">Send inn</button>
+    
+        <div id="utskrift"></div>
+        </div>
+    
+        <script>
+            var arragementEl = document.getElementById("arrangement");
+            var knappEl = document.getElementById("knapp");
+            var utskriftEl = document.getElementById("utskrift");
+
+
+        knappEl.addEventListener("click", function() {
+
+            var barnebilettEl = parseInt(document.getElementById ("barnebilett").value);
+            var voksenbilettEl = parseInt(document.getElementById ("voksenbilett").value);
+            var antallBilletter = barnebilettEl + voksenbilettEl; 
+
+
+            var utskrift = "Du har kjøpt ";
+
+            if (voksenbilettEl > 0) {
+                utskrift += voksenbilettEl + " voksenbilett" + (voksenbilettEl > 1 ? "er" : "");
+            }
+
+            if (barnebilettEl > 0) {
+                if (voksenbilettEl > 0) {
+                    utskrift += " og ";
+                }
+                utskrift += barnebilettEl + " barnebilett" + (barnebilettEl > 1 ? "er" : "");
+            }
+
+            utskrift += " til " + arragementEl.value + " arrangementet, ";
+
+            if (voksenbilettEl > 0 || barnebilettEl > 0) {
+                utskrift += "totalt blir kostnadene " + (voksenbilettEl * 120 + barnebilettEl * 70) + " kr.";
+            } else if (antallBilletter <= 5) {
+                utskrift += "du kjøpte 5 eller flere billetter og får inklusiv rabatt. Total kostnad blir på " + ((voksenbilettEl * 120 + barnebilettEl * 70) * 0.8) + " kr.";
+            } else {
+                utskrift = "Du har ikke valgt noen billetter.";
+            }
+
+            utskriftEl.innerHTML = utskrift;
+        })
+            
+       /* var utskrift = "Du har kjøpt " + (barnebilettEl + voksenbilettEl) + " billetter til " + arragementEl.value + " arragementet, ";
+        
+        
+
+        if(voksenbilettEl > 0) {
+            utskrift += voksenbilettEl + " voksenbilett" + (voksenbilettEl > 1 ? "er" : "");
+        }
+        if(barnebilettEl > 0) {
+            if (voksenbilettEl > 0){
+                utskrift += " og ";
+            }
+            utskrift += barnebilettEl + " barnebilett" + (barnebilettEl > 1 ? "er": "");
+        }
+
+        if (voksenbilettEl > 0 || barnebilettEl > 0){
+            utskrift += ". Totalt blir kostandene " + (voksenbilettEl * 120 + barnebilettEl * 70) + " kr.";
+        } 
+
+        
+        else if (antallBilletter >= 5){
+            utskrift += "Du  kjøpte 5 eller fler billetter og får inklusiv rabatt. Total kostand blir på " + ((voksenbilettEl * 120 + barnebilettEl * 70)*0.8) + " kr.";
+        }
+
+        else {
+            utskrift = "Du har ikke valgt noen billetter."
+        }
+            utskriftEl.innerHTML = utskrift;
+        }) */
+        </script>
+    
+</body>
+</html>

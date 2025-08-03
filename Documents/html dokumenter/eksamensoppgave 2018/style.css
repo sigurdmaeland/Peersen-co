@@ -1,0 +1,89 @@
+
+
+.body {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+
+.meny {
+    display: flex;
+    gap: 20px;
+}
+
+
+.box1 {
+    height: 100vh;
+    width: 100%;
+    background-image: url(bilder/intro1.jpg);
+    background-size: cover;
+    background-position: center;
+    display: table;
+    background-attachment: fixed;
+}
+.box2 {
+    height: 100vh;
+    width: 100%;
+    background-image: url(bilder/intro2.jpg);
+    background-size: cover;
+    background-position: center;
+    display: table;
+    background-attachment: fixed;
+}
+.box3 {
+    height: 100vh;
+    width: 100%;
+    background-image: url(bilder/intro3.jpg);
+    background-size: cover;
+    background-position: center;
+    display: table;
+    background-attachment: fixed;
+}
+
+h1 {
+    text-align: center;
+}
+
+.menu {
+    position: absolute;
+    top: 20px;
+    left: 10px;
+    display: flex;
+}
+
+.menu-item {
+    padding: 10px 20px;
+    margin-right: 10px;
+    background-color: #333;
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.menu-item:hover {
+    background-color: #555; /* Fargeendring ved hover */
+}
+
+.menu1 {
+    position: absolute;
+    top: 20px;
+    left: 2,5px;
+    display: flex;
+}
+
+.menu1-item {
+    padding: 7px 15px;
+    margin-right: 5px;
+    background-color: #333;
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.menu1-item:hover {
+    background-color: #555; /* Fargeendring ved hover */
+}
+

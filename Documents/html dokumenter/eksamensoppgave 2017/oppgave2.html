@@ -1,0 +1,73 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Oppgave 2</title>
+</head>
+<body> 
+    <h1>Oppgave 2. Watt-produksjon per time</h1>
+
+    <p>Skriv inn vindhastigheten her: <input type="number" id="vindhastighet"> 
+        <button id="knapp">Regn ut</button> </p>
+
+
+    <div id="utskrift"></div>
+
+    <script>
+        var vindhastighetEl = document.getElementById("vindhastighet");
+        var knappEl = document.getElementById("knapp");
+        var utskriftEl = document.getElementById("utskrift");
+
+        knappEl.addEventListener("click", function(){
+
+        var vindhastighet = parseFloat(vindhastighetEl.value);
+        
+        var utskrift;
+              
+             if (vindhastighet > 0 <= 0.2) {
+                utskrift = "Det er stille. Vindmøllen produserer 0 watt.";
+            }
+            else if (vindhastighet > 0.3 && vindhastighet <= 1.5) {
+                utskrift = "Det er flau vind. Vindmøllen produserer 0 watt.";
+            }   
+            else if (vindhastighet > 1.6 && vindhastighet <= 3.3) {
+                utskrift = "Det er svak vind. Vindmøllen produserer 2 watt.";
+            }   
+            else if (vindhastighet > 3.4 && vindhastighet <= 5.4) {
+                utskrift = "Det er lett bris. Vindmøllen produserer 10 watt.";
+            }   
+            else if (vindhastighet > 5.5 && vindhastighet <= 7.9) {
+                utskrift = "Det er laber bris. Vindmøllen produserer 60 watt.";
+            }   
+            else if (vindhastighet > 8 && vindhastighet <= 10.7) {
+                utskrift = "Det er frisk bris. Vindmøllen produserer 150 watt.";
+            }   
+            else if (vindhastighet > 10.8 && vindhastighet <= 13.8) {
+                utskrift = "Det er liten kuling. Vindmøllen produserer 400 watt.";
+            }   
+            else if (vindhastighet > 13.9 && vindhastighet <= 17.1) {
+                utskrift = "Det er stiv kuling. Vindmøllen produserer 500 watt.";
+            }   
+            else if (vindhastighet > 17.2 && vindhastighet <= 20.7) {
+                utskrift = "Det er sterk kuling. Vindmøllen produserer 0 watt, og er stengt av sikkerhetsgrunner.";
+            }   
+            else if (vindhastighet > 20.8 && vindhastighet <= 24.4) {
+                utskrift = "Det er liten storm. Vindmøllen produserer 0 watt, og er stengt av sikkerhetsgrunner.";
+            }   
+            else if (vindhastighet > 24.5 && vindhastighet <= 28.4) {
+                utskrift = "Det er full storm. Vindmøllen produserer 0 watt, og er stengt av sikkerhetsgrunner.";
+            }   
+            else if (vindhastighet > 28.5 && vindhastighet <= 32.6) {
+                utskrift = "Det er sterk storm. Vindmøllen produserer 0 watt, og er stengt av sikkerhetsgrunner.";
+            }   
+            else if (vindhastighet > 32.7) {
+                utskrift = "Det er orkan. Vindmøllen produserer 0 watt, og er stengt av sikkerhetsgrunner.";
+            } 
+            
+            utskriftEl.innerHTML = utskrift;
+        });
+    </script>
+</body>
+</html>
